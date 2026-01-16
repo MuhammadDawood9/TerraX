@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "TerraX",
+    "slug": "terrax",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.terrax.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "TerraX needs your location to track runs and capture zones",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "TerraX needs background location to track runs accurately"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "terrax.com.app",
+      "googleServicesFile": "./google-services.json",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow TerraX to use your location to track runs."
+        }
+      ]
+    ]
+  }
+}
