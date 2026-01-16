@@ -12,6 +12,14 @@ buildscript {
   }
 }
 
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
 allprojects {
   repositories {
     google()
@@ -22,7 +30,7 @@ allprojects {
       authentication { basic(BasicAuthentication) }
       credentials {
         username = 'mapbox'
-        password = project.properties['MAPBOX_DOWNLOADS_TOKEN'] ?: ""
+        password = project.properties['MAPBOX_DOWNLOADS_TOKEN'] ?: localProperties['MAPBOX_DOWNLOADS_TOKEN'] ?: ""
       }
     }
   }
